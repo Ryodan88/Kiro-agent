@@ -3,6 +3,8 @@ import { Shell } from "@/components/layout/Shell";
 import { PlaceholderPage } from "@/features/common/PlaceholderPage";
 import { DashboardPage } from "@/features/dashboard/DashboardPage";
 import { IntakePage } from "@/features/intake/IntakePage";
+import { KnowledgePage } from "@/features/knowledge/KnowledgePage";
+import { MetricsPage } from "@/features/metrics/MetricsPage";
 import { ProcessDetailPage } from "@/features/processes/ProcessDetailPage";
 import { ProcessListPage } from "@/features/processes/ProcessListPage";
 import { EmptyState } from "@/components/common/ui";
@@ -37,12 +39,12 @@ export default function App() {
         <Route path="levantamiento" element={<IntakePage />} />
         <Route path="flujogramas" element={<FeatureHint title="Flujogramas" feature="el flujograma" />} />
         <Route path="analisis" element={<FeatureHint title="Análisis y mejoras" feature="el análisis" />} />
+        <Route path="conocimiento" element={<KnowledgePage />} />
+        <Route path="indicadores" element={<MetricsPage />} />
         <Route
-          path="conocimiento"
-          element={<PlaceholderPage title="Base de conocimiento" phase="Fase 5" />}
+          path="historial"
+          element={<FeatureHint title="Historial" feature="el historial de versiones" />}
         />
-        <Route path="indicadores" element={<PlaceholderPage title="Indicadores" phase="Fase 5" />} />
-        <Route path="historial" element={<PlaceholderPage title="Historial" phase="Fase 5" />} />
         <Route
           path="configuracion"
           element={<PlaceholderPage title="Configuración" phase="Fase 6" />}

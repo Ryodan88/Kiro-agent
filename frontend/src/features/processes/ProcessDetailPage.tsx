@@ -9,6 +9,7 @@ import { useAreas, useProcess } from "@/features/processes/hooks";
 import { ActivitiesTab } from "@/features/activities/ActivitiesTab";
 import { AnalysisTab } from "@/features/analysis/AnalysisTab";
 import { DiagramTab } from "@/features/diagram/DiagramTab";
+import { HistoryTab } from "@/features/history/HistoryTab";
 import { api } from "@/lib/api";
 import type { Process, ProcessStatus } from "@/types";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -30,8 +31,7 @@ type Tab = (typeof TABS)[number];
 // Pestañas que se implementan en fases posteriores.
 const PENDING_TABS: Record<string, string> = {
   Documentación: "La documentación llega en una fase posterior.",
-  Conocimiento: "La base de conocimiento llega en la Fase 5.",
-  Historial: "El historial completo llega en la Fase 5.",
+  Conocimiento: "Gestiona el conocimiento desde la sección “Base de conocimiento” del menú.",
 };
 
 export function ProcessDetailPage() {
@@ -83,6 +83,7 @@ export function ProcessDetailPage() {
       {tab === "Actividades" && <ActivitiesTab processId={process.id} />}
       {tab === "Flujograma" && <DiagramTab processId={process.id} />}
       {tab === "Análisis" && <AnalysisTab processId={process.id} />}
+      {tab === "Historial" && <HistoryTab processId={process.id} />}
       {PENDING_TABS[tab] && <EmptyState title="Disponible próximamente" hint={PENDING_TABS[tab]} />}
     </div>
   );

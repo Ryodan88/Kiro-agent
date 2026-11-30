@@ -127,3 +127,29 @@ export const IMPROVEMENT_STATUS_ORDER: ImprovementStatus[] = [
   "implementado",
   "descartado",
 ];
+
+import type { KnowledgeStatus } from "@/types";
+
+export const KNOWLEDGE_STATUS_LABELS: Record<KnowledgeStatus, string> = {
+  borrador: "Borrador",
+  pendiente_validacion: "Pendiente de validación",
+  validado: "Validado",
+  publicable: "Publicable",
+  desactualizado: "Desactualizado",
+};
+
+export const KNOWLEDGE_STATUS_STYLES: Record<KnowledgeStatus, string> = {
+  borrador: "bg-slate-100 text-slate-700",
+  pendiente_validacion: "bg-amber-100 text-amber-800",
+  validado: "bg-emerald-100 text-emerald-800",
+  publicable: "bg-indigo-100 text-indigo-800",
+  desactualizado: "bg-red-100 text-red-800",
+};
+
+export const KNOWLEDGE_STATUS_ORDER: KnowledgeStatus[] = [
+  "borrador",
+  "pendiente_validacion",
+  "validado",
+  "publicable",
+  "desactualizado",
+];

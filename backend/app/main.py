@@ -16,6 +16,7 @@ from app.routers import (
     decisions,
     diagram,
     improvements,
+    knowledge,
     metrics,
     problems,
     processes,
@@ -50,6 +51,7 @@ def create_app() -> FastAPI:
     app.include_router(problems.router)
     app.include_router(improvements.router)
     app.include_router(diagram.router)
+    app.include_router(knowledge.router)
 
     @app.get("/health", tags=["sistema"])
     def health() -> dict:

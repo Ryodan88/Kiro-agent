@@ -32,7 +32,13 @@ API REST de ProcessHub (FastAPI + SQLAlchemy + Pydantic + Alembic sobre SQLite).
 | PUT/DELETE | `/api/improvements/{id}` | Editar / eliminar oportunidad |
 | GET/PUT | `/api/processes/{id}/diagram` | Obtener / guardar el flujograma |
 | POST | `/api/processes/{id}/diagram/generate` | Generar flujograma desde las actividades |
+| GET/POST | `/api/knowledge` | Listar (con filtros) / crear contenidos de conocimiento |
+| GET/PUT/DELETE | `/api/knowledge/{id}` | Ver / editar / eliminar contenido |
+| POST | `/api/knowledge/{id}/publish` | Marcar como publicable (si cumple condiciones) |
+| POST | `/api/knowledge/export?format=json\|csv\|xlsx\|md` | Exportar contenidos |
 | GET | `/api/metrics/dashboard` | Indicadores del dashboard |
+| GET | `/api/metrics/report` | Reporte de indicadores (con filtros) |
+| GET | `/api/metrics/report/export?format=xlsx\|pdf` | Exportar reporte |
 
 ## Requisitos
 
