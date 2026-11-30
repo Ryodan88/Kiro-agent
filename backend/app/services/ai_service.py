@@ -143,8 +143,18 @@ def structure_process(description: str) -> dict:
             ),
         )
     except Exception as exc:  # noqa: BLE001 - se traduce a error de dominio
+        message = str(exc)
+        # Caso frecuente: el modelo configurado ya no existe o no esta disponible.
+        if "404" in message or "not found" in message.lower():
+            raise DomainError(
+                f"El modelo de IA '{settings.gemini_model}' no esta disponible. "
+                "Actualiza la variable GEMINI_MODEL en el archivo .env del backend "
+                "a un modelo valido (por ejemplo, gemini-3.5-flash) y reinicialo.",
+                code="ai_model_not_found",
+                status_code=502,
+            ) from exc
         raise DomainError(
-            f"No se pudo contactar al servicio de IA: {exc}",
+            f"No se pudo contactar al servicio de IA: {message}",
             code="ai_error",
             status_code=502,
         ) from exc

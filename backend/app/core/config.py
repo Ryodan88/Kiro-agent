@@ -29,7 +29,7 @@ class Settings(BaseSettings):
     # el archivo .env (nunca en el codigo). Si esta vacia, la funcion de IA
     # queda deshabilitada y la API responde indicandolo.
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.0-flash"
+    gemini_model: str = "gemini-3.5-flash"
 
     model_config = SettingsConfigDict(
         env_file=".env",
