@@ -9,10 +9,9 @@ organizacionales**, orientada inicialmente al área de Recursos Humanos.
   instaladas las dependencias. No incluye inteligencia artificial en esta
   versión, pero está preparada para incorporarla después.
 
-> Avance actual: **Fase 5** — además de los procesos, actividades, flujograma y
-> análisis, están la **base de conocimiento** (con exportaciones), los
-> **indicadores con reportes exportables** (Excel/PDF) y el **historial** de
-> versiones de cada proceso.
+> Estado: **versión funcional completa (Fases 1 a 6)**. Incluye procesos,
+> actividades, flujograma, análisis, base de conocimiento, indicadores con
+> reportes exportables, historial, y respaldo/restauración de la base de datos.
 
 ---
 
@@ -80,8 +79,12 @@ Abre **http://localhost:5173** en tu navegador. Verás:
     muévelo, conéctalo y guárdalo.
   - **Análisis**: registra problemas detectados y oportunidades de mejora.
 
-Las secciones de conocimiento, indicadores e historial aparecen marcadas como
-"disponible próximamente" y se completan en las siguientes fases.
+- **Base de conocimiento**: crea contenidos, publícalos y expórtalos.
+- **Indicadores**: reportes con filtros y descarga en Excel/PDF.
+- **Configuración**: crea y restaura respaldos de la base de datos.
+
+Para cargar datos de ejemplo al empezar, ejecuta `python -m app.seed` en el
+backend (ver abajo). Para respaldar/restaurar, ver `docs/backup-restore.md`.
 
 ---
 

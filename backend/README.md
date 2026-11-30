@@ -39,6 +39,8 @@ API REST de ProcessHub (FastAPI + SQLAlchemy + Pydantic + Alembic sobre SQLite).
 | GET | `/api/metrics/dashboard` | Indicadores del dashboard |
 | GET | `/api/metrics/report` | Reporte de indicadores (con filtros) |
 | GET | `/api/metrics/report/export?format=xlsx\|pdf` | Exportar reporte |
+| GET/POST | `/api/backups` | Listar / crear respaldos de la base de datos |
+| POST | `/api/backups/restore` | Restaurar desde un respaldo |
 
 ## Requisitos
 
