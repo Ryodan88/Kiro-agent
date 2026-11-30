@@ -156,7 +156,7 @@ function InnerDiagram({ processId }: { processId: number }) {
         </Button>
       </div>
 
-      <div className="h-[520px] rounded-xl border border-slate-200 bg-white">
+      <div className="h-[520px] overflow-hidden rounded-2xl border border-white/70 bg-white shadow-glass">
         <ReactFlow
           nodes={nodes}
           edges={edges}

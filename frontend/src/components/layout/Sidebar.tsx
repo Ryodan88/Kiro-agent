@@ -1,4 +1,5 @@
 // Barra lateral de navegacion con las secciones de la aplicacion.
+import { Logo } from "@/components/common/Logo";
 import {
   BarChart3,
   BookOpen,
@@ -26,12 +27,15 @@ const NAV = [
 
 export function Sidebar() {
   return (
-    <aside className="flex w-60 shrink-0 flex-col border-r border-slate-200 bg-white">
-      <div className="flex items-center gap-2 px-5 py-5">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-sm font-bold text-white">
-          P
+    <aside className="glass-sidebar flex w-60 shrink-0 flex-col rounded-2xl">
+      <div className="flex items-center gap-2.5 px-5 py-5">
+        <Logo className="h-9 w-9" />
+        <div className="leading-tight">
+          <span className="block text-base font-semibold tracking-tight text-slate-800">
+            ProcessHub
+          </span>
+          <span className="block text-xs text-slate-500">Gestión de procesos</span>
         </div>
-        <span className="text-lg font-semibold tracking-tight">ProcessHub</span>
       </div>
       <nav className="flex flex-1 flex-col gap-0.5 px-3">
         {NAV.map(({ to, label, icon: Icon, end }) => (
@@ -40,10 +44,10 @@ export function Sidebar() {
             to={to}
             end={end}
             className={({ isActive }) =>
-              `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition ${
+              `flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition ${
                 isActive
-                  ? "bg-brand-50 text-brand-700"
-                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                  ? "bg-brand-500/15 text-brand-700 shadow-sm"
+                  : "text-slate-600 hover:bg-white/60 hover:text-slate-900"
               }`
             }
           >

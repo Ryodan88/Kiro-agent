@@ -106,7 +106,7 @@ export function ProcessListPage() {
       ) : (
         <Card className="overflow-hidden p-0">
           <table className="w-full text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+            <thead className="border-b border-white/60 bg-white/40 text-left text-xs uppercase tracking-wide text-slate-500">
               <tr>
                 <th className="px-4 py-3">Código</th>
                 <th className="px-4 py-3">Nombre</th>
@@ -117,9 +117,9 @@ export function ProcessListPage() {
                 <th className="px-4 py-3 text-right">Acciones</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-white/50">
               {data.items.map((p) => (
-                <tr key={p.id} className="hover:bg-slate-50">
+                <tr key={p.id} className="transition hover:bg-white/50">
                   <td className="px-4 py-3 font-mono text-xs text-slate-500">{p.code}</td>
                   <td className="px-4 py-3">
                     <Link to={`/procesos/${p.id}`} className="font-medium text-slate-800 hover:text-brand-700">
@@ -154,7 +154,7 @@ export function ProcessListPage() {
               ))}
             </tbody>
           </table>
-          <div className="border-t border-slate-100 px-4 py-2 text-xs text-slate-500">
+          <div className="border-t border-white/50 px-4 py-2 text-xs text-slate-500">
             {data.total} proceso(s)
           </div>
         </Card>
