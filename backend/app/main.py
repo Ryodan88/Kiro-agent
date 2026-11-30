@@ -1,0 +1,43 @@
+"""Punto de entrada de la API de ProcessHub.
+
+Crea la aplicacion FastAPI, configura CORS, registra los manejadores de
+errores de dominio y expone un endpoint de salud. Los routers de dominio se
+montaran en fases posteriores.
+"""
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.core.config import settings
+from app.core.errors import register_error_handlers
+
+
+def create_app() -> FastAPI:
+    app = FastAPI(
+        title=f"{settings.app_name} API",
+        version="0.1.0",
+        description=(
+            "API de ProcessHub: levantamiento, modelamiento y gestion de "
+            "procesos organizacionales."
+        ),
+    )
+
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origins_list,
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+
+    register_error_handlers(app)
+
+    @app.get("/health", tags=["sistema"])
+    def health() -> dict:
+        """Verifica que la API esta en funcionamiento."""
+        return {"status": "ok", "app": settings.app_name, "environment": settings.environment}
+
+    return app
+
+
+app = create_app()

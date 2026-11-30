@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Base de datos local y respaldos
+*.db
+*.sqlite
+*.sqlite3
+backend/backups/
+
+# Entorno
+.env
+
+# Node / frontend (fases posteriores)
+node_modules/
+dist/
+.vite/
+
+# Sistema
+.DS_Store
