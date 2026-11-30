@@ -161,6 +161,27 @@ def delete_process(db: Session, process_id: int) -> None:
 # --- Transicion de estado ----------------------------------------------------
 
 
+def _flag_related_knowledge_outdated(db: Session, process_id: int) -> None:
+    """Marca como desactualizados los contenidos validados/publicables del proceso.
+
+    Cuando el proceso cambia, su conocimiento asociado puede haber quedado
+    obsoleto; se marca para que alguien lo revise.
+    """
+    from app.models.enums import KnowledgeStatus
+    from app.models.knowledge import KnowledgeEntry
+
+    affected = db.scalars(
+        select(KnowledgeEntry).where(
+            KnowledgeEntry.process_id == process_id,
+            KnowledgeEntry.status.in_(
+                [KnowledgeStatus.VALIDADO.value, KnowledgeStatus.PUBLICABLE.value]
+            ),
+        )
+    )
+    for entry in affected:
+        entry.status = KnowledgeStatus.DESACTUALIZADO.value
+
+
 def _missing_min_fields(process: Process) -> list[str]:
     """Devuelve las etiquetas de los campos minimos que faltan."""
     return [
@@ -190,6 +211,7 @@ def change_status(
             )
 
     process.status = new_status.value
+    _flag_related_knowledge_outdated(db, process.id)
     version_service.create_version(
         db,
         process,

@@ -101,29 +101,29 @@ Tareas incrementales derivadas de `requirements.md` y `design.md`. Cada tarea ci
   - Relación proceso↔actividades, generación de flujograma, persistencia del diagrama, CRUD de oportunidades.
   - _Requisitos: 3.4, 5.3, 5.4, 6.1_
 
-## Fase 5 — Conocimiento, indicadores, historial y exportaciones
+## Fase 5 — Conocimiento, indicadores, historial y exportaciones ✅ COMPLETADA
 
-- [ ] 23. Servicio de métricas completo
+- [x] 23. Servicio de métricas completo
   - `metrics_service`: totales, % documentados/validados, por estado/área, oportunidades, contenidos, % validados, pendientes; filtros área/categoría/estado/responsable/fecha; `GET /metrics/report`.
   - _Requisitos: 9.1, 9.2, 9.4, 8.3_
 
-- [ ] 24. Base de conocimiento (backend + UI)
+- [x] 24. Base de conocimiento (backend + UI)
   - CRUD con `KnowledgeStep`, `pending_confirmation`, documento/fuente; búsqueda y filtros por categoría/proceso/estado; distinción documentado vs pendiente.
   - _Requisitos: 7.1, 7.2, 7.4_
 
-- [ ] 25. Regla de publicable y validaciones
+- [x] 25. Regla de publicable y validaciones
   - `knowledge_service.publish`: solo `publicable` si validado, sin pendiente de confirmación y con campos mínimos; registro en `Validation`; motivo de rechazo.
   - _Requisitos: 7.3_
 
-- [ ] 26. Exportaciones
+- [x] 26. Exportaciones
   - `export_service`: conocimiento → JSON/CSV/Excel/Markdown conservando proceso, fuente, fecha, estado; reportes de indicadores → Excel/PDF. Endpoints + UI de descarga con selección.
   - _Requisitos: 7.5, 9.3, 13.4_
 
-- [ ] 27. Historial y versiones (UI) + marcado de contenidos a revisar
+- [x] 27. Historial y versiones (UI) + marcado de contenidos a revisar
   - Timeline de versiones por proceso, consulta de versiones anteriores; señalar contenidos de conocimiento candidatos a `desactualizado` cuando cambia el proceso.
   - _Requisitos: 10.2, 10.3_
 
-- [ ] 28. Indicadores (UI)
+- [x] 28. Indicadores (UI)
   - Sección con filtros, gráficos y exportación Excel/PDF conectada a `metrics_service`.
   - _Requisitos: 9.1, 9.2, 9.3_
 

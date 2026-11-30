@@ -20,6 +20,10 @@ def _active_processes():
     return select(Process).where(Process.deleted_at.is_(None))
 
 
+def _pct(part: int, total: int) -> float:
+    return round(100 * part / total, 1) if total else 0.0
+
+
 def dashboard_metrics(db: Session) -> dict:
     """Devuelve los indicadores del dashboard calculados desde la base."""
     active = _active_processes().subquery()
@@ -109,4 +113,78 @@ def dashboard_metrics(db: Session) -> dict:
         "pending_review": [
             {"id": p.id, "code": p.code, "name": p.name} for p in pending_review
         ],
+    }
+
+
+def report_metrics(
+    db: Session,
+    *,
+    area_id: int | None = None,
+    category: str | None = None,
+    status: str | None = None,
+    responsible: str | None = None,
+) -> dict:
+    """Indicadores del reporte, con filtros opcionales.
+
+    Los filtros aplican al conjunto de procesos considerado. Los porcentajes se
+    calculan sobre ese subconjunto filtrado.
+    """
+    stmt = select(Process).where(Process.deleted_at.is_(None))
+    if area_id is not None:
+        stmt = stmt.where(Process.area_id == area_id)
+    if category:
+        stmt = stmt.where(Process.category == category)
+    if status:
+        stmt = stmt.where(Process.status == status)
+    if responsible:
+        stmt = stmt.where(Process.main_responsible.ilike(f"%{responsible}%"))
+
+    processes = list(db.scalars(stmt))
+    total = len(processes)
+
+    by_status: dict[str, int] = {}
+    for p in processes:
+        by_status[p.status] = by_status.get(p.status, 0) + 1
+
+    documented_states = {
+        ProcessStatus.DOCUMENTADO.value,
+        ProcessStatus.PENDIENTE_VALIDACION.value,
+        ProcessStatus.VALIDADO.value,
+        ProcessStatus.PREPARADO_CHATBOT.value,
+    }
+    documented = sum(1 for p in processes if p.status in documented_states)
+    validated = sum(
+        1
+        for p in processes
+        if p.status in (ProcessStatus.VALIDADO.value, ProcessStatus.PREPARADO_CHATBOT.value)
+    )
+
+    improvements_total = db.scalar(select(func.count()).select_from(ImprovementOpportunity)) or 0
+    knowledge_total = db.scalar(select(func.count()).select_from(KnowledgeEntry)) or 0
+    knowledge_validated = (
+        db.scalar(
+            select(func.count()).where(
+                KnowledgeEntry.status.in_(
+                    [KnowledgeStatus.VALIDADO.value, KnowledgeStatus.PUBLICABLE.value]
+                )
+            )
+        )
+        or 0
+    )
+    # "Informacion pendiente": procesos aun en borrador/levantamiento + conocimiento pendiente.
+    pending_info = sum(
+        1
+        for p in processes
+        if p.status in (ProcessStatus.BORRADOR.value, ProcessStatus.EN_LEVANTAMIENTO.value)
+    )
+
+    return {
+        "total_processes": total,
+        "by_status": by_status,
+        "pct_documented": _pct(documented, total),
+        "pct_validated": _pct(validated, total),
+        "improvements_total": improvements_total,
+        "knowledge_total": knowledge_total,
+        "pct_knowledge_validated": _pct(knowledge_validated, knowledge_total),
+        "pending_info": pending_info,
     }

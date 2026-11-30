@@ -2,12 +2,11 @@
 
 Interfaz de ProcessHub (React + TypeScript + Vite + Tailwind + React Router).
 
-> Estado: **Fase 4 — funcionalidades de proceso**. Además de la interfaz
-> principal (navegación, dashboard, listado, levantamiento), las pestañas del
-> detalle de un proceso incluyen **Actividades**, **Flujograma** (editor visual
-> con React Flow, con generación automática desde las actividades) y **Análisis**
-> (problemas y oportunidades de mejora). Las secciones de conocimiento,
-> indicadores e historial se completan en fases posteriores.
+> Estado: **Fase 5 — conocimiento, indicadores e historial**. Se suman la
+> **Base de conocimiento** (crear/editar, publicar y exportar en JSON/CSV/Excel/
+> Markdown), los **Indicadores** (reporte con filtros y exportación a Excel/PDF)
+> y la pestaña de **Historial** de versiones de cada proceso. Previamente ya
+> estaban la interfaz principal, actividades, flujograma y análisis.
 
 ## Requisitos
 

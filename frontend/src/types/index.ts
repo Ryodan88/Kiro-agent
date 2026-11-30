@@ -201,3 +201,45 @@ export interface ProcessDiagram {
   nodes: DiagramNode[];
   edges: DiagramEdge[];
 }
+
+export type KnowledgeStatus =
+  | "borrador"
+  | "pendiente_validacion"
+  | "validado"
+  | "publicable"
+  | "desactualizado";
+
+export interface KnowledgeStep {
+  id?: number;
+  order_index: number;
+  text: string;
+}
+
+export interface KnowledgeEntry {
+  id: number;
+  process_id: number | null;
+  title: string;
+  category: string | null;
+  topic_question: string | null;
+  answer_explanation: string | null;
+  info_responsible: string | null;
+  document_id: number | null;
+  review_date: string | null;
+  status: KnowledgeStatus;
+  pending_confirmation: boolean;
+  observations: string | null;
+  steps: KnowledgeStep[];
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ReportMetrics {
+  total_processes: number;
+  by_status: Record<string, number>;
+  pct_documented: number;
+  pct_validated: number;
+  improvements_total: number;
+  knowledge_total: number;
+  pct_knowledge_validated: number;
+  pending_info: number;
+}

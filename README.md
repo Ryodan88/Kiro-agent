@@ -9,9 +9,10 @@ organizacionales**, orientada inicialmente al área de Recursos Humanos.
   instaladas las dependencias. No incluye inteligencia artificial en esta
   versión, pero está preparada para incorporarla después.
 
-> Avance actual: **Fase 4** — además del CRUD de procesos y la interfaz
-> principal, cada proceso tiene pestañas de **actividades**, **flujograma**
-> (editor visual) y **análisis de mejoras**.
+> Avance actual: **Fase 5** — además de los procesos, actividades, flujograma y
+> análisis, están la **base de conocimiento** (con exportaciones), los
+> **indicadores con reportes exportables** (Excel/PDF) y el **historial** de
+> versiones de cada proceso.
 
 ---
 
