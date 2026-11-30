@@ -31,38 +31,38 @@ body {
   background-repeat: no-repeat;
 }
 
-/* Velo suave sobre el fondo para que el contenido se lea bien (estilo sutil). */
+/* Velo ligero sobre el fondo: deja ver mas el paisaje (mayor transparencia). */
 .app-background::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(248, 250, 252, 0.72) 0%,
-    rgba(248, 250, 252, 0.82) 100%
+    rgba(248, 250, 252, 0.45) 0%,
+    rgba(248, 250, 252, 0.6) 100%
   );
 }
 
 @layer components {
-  /* Tarjeta de vidrio esmerilado (glassmorphism) sutil. */
+  /* Tarjeta de vidrio esmerilado (glassmorphism) con mayor transparencia. */
   .glass {
-    @apply rounded-2xl border border-white/60 bg-white/70 shadow-glass;
-    backdrop-filter: blur(14px) saturate(140%);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    @apply rounded-2xl border border-white/50 bg-white/55 shadow-glass;
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
   }
 
   /* Variante mas opaca para paneles densos (tablas, formularios largos). */
   .glass-solid {
-    @apply rounded-2xl border border-white/70 bg-white/85 shadow-glass;
-    backdrop-filter: blur(14px) saturate(140%);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    @apply rounded-2xl border border-white/60 bg-white/75 shadow-glass;
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
   }
 
   /* Barra lateral de vidrio. */
   .glass-sidebar {
-    @apply border-r border-white/50 bg-white/65;
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    @apply border-r border-white/40 bg-white/50;
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
   }
 }
 

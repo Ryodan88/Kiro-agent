@@ -24,6 +24,13 @@ class Settings(BaseSettings):
     # Origenes permitidos para CORS (lista separada por comas en el .env).
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
+    # --- Integracion con IA (Gemini) ---
+    # Clave de API de Google Gemini. Se deja vacia por defecto; se configura en
+    # el archivo .env (nunca en el codigo). Si esta vacia, la funcion de IA
+    # queda deshabilitada y la API responde indicandolo.
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-2.0-flash"
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
@@ -38,6 +45,11 @@ class Settings(BaseSettings):
     @property
     def is_sqlite(self) -> bool:
         return self.database_url.startswith("sqlite")
+
+    @property
+    def ai_enabled(self) -> bool:
+        """La IA esta disponible solo si hay una clave configurada."""
+        return bool(self.gemini_api_key.strip())
 
 
 @lru_cache

@@ -50,6 +50,84 @@ class ProcessFilters:
     responsible: str | None = None
 
 
+def create_from_ai_structure(db: Session, structure: dict) -> Process:
+    """Crea un proceso completo a partir de la estructura propuesta por la IA.
+
+    El proceso se guarda en estado 'pendiente de validacion' para revision
+    humana. Crea tambien sus actividades, decisiones y problemas. Marca en las
+    observaciones que fue generado por IA.
+    """
+    from app.models.activity import Activity
+    from app.models.decision import Decision, DecisionOutcome
+    from app.models.problem import Problem
+
+    note = "[Generado por IA - pendiente de revision humana]"
+    existing_obs = (structure.get("observations") or "").strip()
+    observations = f"{note}\n{existing_obs}".strip()
+
+    process = Process(
+        code=_generate_code(db),
+        name=structure["name"],
+        status=ProcessStatus.PENDIENTE_VALIDACION.value,
+        current_version=1,
+        category=structure.get("category"),
+        description=structure.get("description"),
+        objective=structure.get("objective"),
+        main_responsible=structure.get("main_responsible"),
+        frequency=structure.get("frequency"),
+        trigger_event=structure.get("trigger_event"),
+        expected_result=structure.get("expected_result"),
+        observations=observations,
+    )
+    db.add(process)
+    db.flush()
+
+    for i, act in enumerate(structure.get("activities", []), start=1):
+        db.add(
+            Activity(
+                process_id=process.id,
+                name=act["name"],
+                description=act.get("description"),
+                order_index=i,
+                type=act.get("type", "manual"),
+                responsible_role=act.get("responsible_role"),
+            )
+        )
+
+    for dec in structure.get("decisions", []):
+        decision = Decision(process_id=process.id, question=dec["question"])
+        db.add(decision)
+        db.flush()
+        for outcome in dec.get("outcomes", []):
+            db.add(
+                DecisionOutcome(
+                    decision_id=decision.id,
+                    label=outcome["label"],
+                    result_description=outcome.get("result_description"),
+                )
+            )
+
+    for prob in structure.get("problems", []):
+        db.add(
+            Problem(
+                process_id=process.id,
+                category=prob.get("category", "otros"),
+                description=prob["description"],
+            )
+        )
+
+    audit_service.record(
+        db,
+        entity_type="process",
+        entity_id=process.id,
+        action=AuditAction.CREATE,
+        changes={"source": "ai"},
+    )
+    db.commit()
+    db.refresh(process)
+    return process
+
+
 # --- Lectura -----------------------------------------------------------------
 
 
