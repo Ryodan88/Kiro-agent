@@ -59,10 +59,14 @@ descripción en lenguaje natural y guardarlo en estado *pendiente de validación
 
   ```
   GEMINI_API_KEY=tu_clave_aqui
-  GEMINI_MODEL=gemini-2.0-flash
+  GEMINI_MODEL=gemini-3.5-flash
   ```
 
   Reinicia el backend. La clave nunca se guarda en el código ni en el repositorio.
+
+  > Si en el futuro Google retira el modelo, la app mostrará un error 404
+  > indicando cuál usar. Basta con actualizar `GEMINI_MODEL` en el `.env` con el
+  > modelo sugerido y reiniciar el backend; no hay que tocar código.
 
 ## Requisitos
 
