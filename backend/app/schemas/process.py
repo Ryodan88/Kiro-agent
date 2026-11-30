@@ -65,6 +65,18 @@ class ProcessStatusUpdate(BaseModel):
     observations: str | None = None
 
 
+class ProcessVersionRead(ORMModel):
+    """Representacion de salida de una version de proceso."""
+
+    id: int
+    version_number: int
+    change_summary: str | None
+    previous_status: str | None
+    new_status: str | None
+    observations: str | None
+    created_at: datetime
+
+
 class ProcessRead(ORMModel):
     """Representacion de salida de un proceso (resumen de ficha)."""
 
@@ -88,3 +100,12 @@ class ProcessRead(ORMModel):
     observations: str | None
     created_at: datetime
     updated_at: datetime
+
+
+class ProcessList(BaseModel):
+    """Resultado paginado del listado de procesos."""
+
+    items: list[ProcessRead]
+    total: int
+    offset: int
+    limit: int

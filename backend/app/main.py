@@ -10,6 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
 from app.core.errors import register_error_handlers
+from app.routers import areas, processes
 
 
 def create_app() -> FastAPI:
@@ -31,6 +32,9 @@ def create_app() -> FastAPI:
     )
 
     register_error_handlers(app)
+
+    app.include_router(areas.router)
+    app.include_router(processes.router)
 
     @app.get("/health", tags=["sistema"])
     def health() -> dict:

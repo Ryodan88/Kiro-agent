@@ -41,3 +41,5 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+# B008: usar Depends()/Query() en valores por defecto es el patron estandar de FastAPI.
+per-file-ignores = { "app/routers/*" = ["B008"] }
