@@ -9,8 +9,9 @@ organizacionales**, orientada inicialmente al área de Recursos Humanos.
   instaladas las dependencias. No incluye inteligencia artificial en esta
   versión, pero está preparada para incorporarla después.
 
-> Avance actual: **Fase 3** — backend con CRUD de procesos y la primera versión
-> de la interfaz (dashboard, listado, formulario de levantamiento y detalle).
+> Avance actual: **Fase 4** — además del CRUD de procesos y la interfaz
+> principal, cada proceso tiene pestañas de **actividades**, **flujograma**
+> (editor visual) y **análisis de mejoras**.
 
 ---
 
@@ -21,21 +22,42 @@ frontend (las pantallas). Requisitos previos: **Python 3.11+** y **Node.js 20+**
 
 ### 1. Backend (terminal 1)
 
-```bash
+**En Windows (PowerShell):**
+
+```powershell
 cd backend
-python3 -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+python -m venv .venv
+.venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
-cp .env.example .env
+copy .env.example .env
 alembic upgrade head               # crea la base de datos
 python -m app.seed                 # carga datos de demostración (opcional)
 uvicorn app.main:app --reload      # inicia la API en http://localhost:8000
+```
+
+> Si PowerShell no deja activar el entorno (`.venv\Scripts\Activate.ps1`),
+> ejecuta una vez: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` y
+> acepta. Alternativa: usa `.venv\Scripts\activate.bat` desde `cmd`.
+
+**En macOS / Linux:**
+
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+cp .env.example .env
+alembic upgrade head
+python -m app.seed
+uvicorn app.main:app --reload
 ```
 
 Deja esta terminal abierta. Puedes comprobar que funciona abriendo
 http://localhost:8000/health en el navegador (debe responder `{"status":"ok"}`).
 
 ### 2. Frontend (terminal 2)
+
+En cualquier sistema (los comandos de `npm` son iguales en Windows, macOS y Linux):
 
 ```bash
 cd frontend
@@ -51,10 +73,14 @@ Abre **http://localhost:5173** en tu navegador. Verás:
 - **Procesos**: el listado, con búsqueda y filtros. Puedes duplicar o eliminar.
 - **Levantamiento**: el formulario para crear un proceso (solo el nombre es
   obligatorio; el resto puedes completarlo después).
-- Al abrir un proceso, verás su detalle con pestañas y podrás cambiar su estado.
+- Al abrir un proceso, verás su detalle con pestañas:
+  - **Actividades**: agrega y ordena las actividades del proceso.
+  - **Flujograma**: genera el diagrama automáticamente desde las actividades,
+    muévelo, conéctalo y guárdalo.
+  - **Análisis**: registra problemas detectados y oportunidades de mejora.
 
-Las demás secciones del menú aparecen marcadas como "disponible próximamente"
-y se completan en las siguientes fases.
+Las secciones de conocimiento, indicadores e historial aparecen marcadas como
+"disponible próximamente" y se completan en las siguientes fases.
 
 ---
 

@@ -21,6 +21,18 @@ API REST de ProcessHub (FastAPI + SQLAlchemy + Pydantic + Alembic sobre SQLite).
 | POST | `/api/processes/{id}/status` | Cambiar estado (valida campos minimos) |
 | POST | `/api/processes/{id}/duplicate` | Duplicar proceso y sus entidades hijas |
 | GET | `/api/processes/{id}/versions` | Historial de versiones del proceso |
+| GET/POST | `/api/processes/{id}/activities` | Listar / crear actividades |
+| POST | `/api/processes/{id}/activities/reorder` | Reordenar actividades |
+| PUT/DELETE | `/api/activities/{id}` | Editar / eliminar actividad |
+| GET/POST | `/api/processes/{id}/decisions` | Listar / crear decisiones (con resultados) |
+| PUT/DELETE | `/api/decisions/{id}` | Editar / eliminar decisión |
+| GET/POST | `/api/processes/{id}/problems` | Listar / crear problemas detectados |
+| PUT/DELETE | `/api/problems/{id}` | Editar / eliminar problema |
+| GET/POST | `/api/processes/{id}/improvements` | Listar (con filtros) / crear oportunidades de mejora |
+| PUT/DELETE | `/api/improvements/{id}` | Editar / eliminar oportunidad |
+| GET/PUT | `/api/processes/{id}/diagram` | Obtener / guardar el flujograma |
+| POST | `/api/processes/{id}/diagram/generate` | Generar flujograma desde las actividades |
+| GET | `/api/metrics/dashboard` | Indicadores del dashboard |
 
 ## Requisitos
 
