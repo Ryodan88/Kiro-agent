@@ -16,10 +16,11 @@ backend/backups/
 # Entorno
 .env
 
-# Node / frontend (fases posteriores)
+# Node / frontend
 node_modules/
 dist/
 .vite/
+*.tsbuildinfo
 
 # Sistema
 .DS_Store

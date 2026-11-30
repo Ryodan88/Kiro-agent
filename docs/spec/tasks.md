@@ -127,24 +127,24 @@ Tareas incrementales derivadas de `requirements.md` y `design.md`. Cada tarea ci
   - Sección con filtros, gráficos y exportación Excel/PDF conectada a `metrics_service`.
   - _Requisitos: 9.1, 9.2, 9.3_
 
-## Fase 6 — Respaldo, datos de demo, pruebas y documentación
+## Fase 6 — Respaldo, datos de demo, pruebas y documentación ✅ COMPLETADA
 
-- [ ] 29. Respaldo y restauración
+- [x] 29. Respaldo y restauración
   - `backup_service` + endpoints `POST /backup`, `POST /restore`, `GET /backups`; UI en Configuración con confirmación; protección frente a borrado accidental.
   - _Requisitos: 11.3, 11.4_
 
-- [ ] 30. Seed de datos ficticios de demostración
+- [x] 30. Seed de datos ficticios de demostración
   - `app/seed.py`: áreas y procesos de RR.HH. ficticios (ej. solicitud de vacaciones), con actividades, decisiones, problemas, oportunidades y conocimiento; claramente marcados como demo, sin datos personales reales.
   - _Requisitos: 14.3, 11.5 (sin datos sensibles)_
 
-- [ ] 31. Pruebas integrales y estabilización
+- [x] 31. Pruebas integrales y estabilización
   - Backend: CRUD, persistencia tras reinicio, relaciones, generación de flujograma, exportaciones válidas, respaldo/restauración, regla de publicable, indicadores. Frontend: smoke de rutas, dashboard, intake, editor. Corregir errores de fases previas.
   - _Requisitos: 14.4, y verificación de todos los criterios de calidad de la sección 8 del prompt_
 
-- [ ] 32. Documentación y entregables
+- [x] 32. Documentación y entregables
   - `README.md` (instalar/ejecutar frontend y backend, seed, respaldo), `docs/architecture.md`, `docs/data-model.md`, `docs/backup-restore.md`, `.env.example` en ambos lados.
   - _Requisitos: 14.2, 14.5_
 
-- [ ] 33. Revisión final de calidad
+- [x] 33. Revisión final de calidad
   - Verificar: sin botones decorativos, UI consistente, datos demo no mezclados, exportaciones generan archivos válidos, indicadores desde BD, persistencia confirmada.
   - _Requisitos: 14.1, y criterios 1–12 de la sección 8 del prompt_

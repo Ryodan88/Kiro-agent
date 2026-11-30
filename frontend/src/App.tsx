@@ -1,10 +1,10 @@
 // Definición de rutas de la aplicación.
 import { Shell } from "@/components/layout/Shell";
-import { PlaceholderPage } from "@/features/common/PlaceholderPage";
 import { DashboardPage } from "@/features/dashboard/DashboardPage";
 import { IntakePage } from "@/features/intake/IntakePage";
 import { KnowledgePage } from "@/features/knowledge/KnowledgePage";
 import { MetricsPage } from "@/features/metrics/MetricsPage";
+import { SettingsPage } from "@/features/settings/SettingsPage";
 import { ProcessDetailPage } from "@/features/processes/ProcessDetailPage";
 import { ProcessListPage } from "@/features/processes/ProcessListPage";
 import { EmptyState } from "@/components/common/ui";
@@ -45,10 +45,7 @@ export default function App() {
           path="historial"
           element={<FeatureHint title="Historial" feature="el historial de versiones" />}
         />
-        <Route
-          path="configuracion"
-          element={<PlaceholderPage title="Configuración" phase="Fase 6" />}
-        />
+        <Route path="configuracion" element={<SettingsPage />} />
       </Route>
     </Routes>
   );
