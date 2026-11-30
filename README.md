@@ -15,7 +15,20 @@ organizacionales**, orientada inicialmente al área de Recursos Humanos.
 
 ---
 
-## Cómo ejecutarlo (guía paso a paso)
+## Forma fácil (Windows): archivos de doble clic
+
+Requisitos: **Python 3.11+** y **Node.js 20+** instalados.
+
+1. Doble clic en `scripts\iniciar-backend.bat` (deja la ventana abierta).
+2. Doble clic en `scripts\iniciar-frontend.bat` (deja la ventana abierta).
+3. Abre `http://localhost:5173`.
+
+La primera vez instalan todo automáticamente; las siguientes arrancan rápido.
+Para apagar: `Ctrl + C` en cada ventana. Más detalles en `scripts/LEEME.txt`.
+
+---
+
+## Cómo ejecutarlo manualmente (guía paso a paso)
 
 Necesitas **dos terminales**: una para el backend (el "cerebro") y otra para el
 frontend (las pantallas). Requisitos previos: **Python 3.11+** y **Node.js 20+**.
