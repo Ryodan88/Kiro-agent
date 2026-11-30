@@ -26,25 +26,25 @@ Tareas incrementales derivadas de `requirements.md` y `design.md`. Cada tarea ci
   - pytest con BD temporal: crear Area y Process, persistencia tras reconexión, soft delete oculta registros.
   - _Requisitos: 1.6, 11.1_
 
-## Fase 2 — CRUD de procesos y lógica de negocio core
+## Fase 2 — CRUD de procesos y lógica de negocio core ✅ COMPLETADA
 
-- [ ] 6. Servicio y endpoints de Area
+- [x] 6. Servicio y endpoints de Area
   - CRUD de áreas con unicidad de nombre.
   - _Requisitos: 1, 12.2_
 
-- [ ] 7. Servicio y endpoints de Process (CRUD + código automático)
+- [x] 7. Servicio y endpoints de Process (CRUD + código automático)
   - `process_service`: generación de `PRH-####` único; crear/editar/consultar/eliminar (soft delete); listado con filtros (`q`, área, estado, responsable) y paginación; `updated_at` automático.
   - _Requisitos: 1.1, 1.2, 1.3, 1.4, 1.6, 12.2_
 
-- [ ] 8. Transiciones de estado + versionado + auditoría
+- [x] 8. Transiciones de estado + versionado + auditoría
   - `POST /processes/{id}/status` con validación de campos mínimos por estado; `version_service` crea `ProcessVersion` (snapshot, estado anterior/nuevo, resumen) y `AuditLog`.
   - _Requisitos: 2.5, 10.1, 10.2_
 
-- [ ] 9. Duplicar proceso
+- [x] 9. Duplicar proceso
   - `POST /processes/{id}/duplicate`: copia ficha + hijos, nuevo código, estado `borrador`, sin versiones ni diagrama.
   - _Requisitos: 1.5_
 
-- [ ] 10. Pruebas de procesos
+- [x] 10. Pruebas de procesos
   - Código único, guardar borrador con campos vacíos, bloqueo de transición si faltan mínimos, duplicado correcto, filtros del listado.
   - _Requisitos: 1.1, 1.2, 1.5, 2.5_
 

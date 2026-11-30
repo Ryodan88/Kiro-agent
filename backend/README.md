@@ -2,10 +2,25 @@
 
 API REST de ProcessHub (FastAPI + SQLAlchemy + Pydantic + Alembic sobre SQLite).
 
-> Estado: **Fase 1 — estructura y persistencia**. Se incluyen configuracion,
-> modelos del dominio, migracion inicial y pruebas base. Los endpoints de
-> dominio (procesos, actividades, flujogramas, etc.) se agregan en fases
-> posteriores.
+> Estado: **Fase 2 — CRUD de procesos y logica de negocio**. Sobre la base de
+> la Fase 1 (configuracion, modelos, migracion), se agregan los servicios y
+> endpoints de Areas y Procesos: crear, listar con filtros, editar, eliminar
+> (borrado logico), duplicar, codigo automatico, transiciones de estado con
+> validacion, versionado y auditoria. Actividades, flujogramas, conocimiento,
+> indicadores y exportaciones llegan en fases posteriores.
+
+## Endpoints disponibles
+
+| Metodo | Ruta | Descripcion |
+|--------|------|-------------|
+| GET/POST | `/api/areas` | Listar / crear areas |
+| GET/PUT/DELETE | `/api/areas/{id}` | Ver / editar / eliminar area |
+| GET | `/api/processes` | Listar con filtros (`q`, `area_id`, `status`, `responsible`) y paginacion |
+| POST | `/api/processes` | Crear proceso (asigna codigo `PRH-####`) |
+| GET/PUT/DELETE | `/api/processes/{id}` | Ver / editar / eliminar (borrado logico) |
+| POST | `/api/processes/{id}/status` | Cambiar estado (valida campos minimos) |
+| POST | `/api/processes/{id}/duplicate` | Duplicar proceso y sus entidades hijas |
+| GET | `/api/processes/{id}/versions` | Historial de versiones del proceso |
 
 ## Requisitos
 
