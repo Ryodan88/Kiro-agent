@@ -41,6 +41,28 @@ API REST de ProcessHub (FastAPI + SQLAlchemy + Pydantic + Alembic sobre SQLite).
 | GET | `/api/metrics/report/export?format=xlsx\|pdf` | Exportar reporte |
 | GET/POST | `/api/backups` | Listar / crear respaldos de la base de datos |
 | POST | `/api/backups/restore` | Restaurar desde un respaldo |
+| GET | `/api/ai/status` | Indica si el asistente de IA está configurado |
+| POST | `/api/ai/structure` | Estructura un proceso desde texto (sin guardar) |
+| POST | `/api/ai/create-process` | Crea el proceso con IA (pendiente de validación) |
+
+## Asistente de IA (opcional)
+
+El asistente usa **Google Gemini** para estructurar un proceso a partir de una
+descripción en lenguaje natural y guardarlo en estado *pendiente de validación*.
+
+- Es **opcional**: si no se configura, el resto de la app funciona igual y la
+  sección de IA muestra que no está disponible.
+- Requiere **internet** y envía el texto del proceso a Google (es la única parte
+  de la app que contacta un servicio externo).
+- Configuración: obtén una clave gratuita en
+  [Google AI Studio](https://aistudio.google.com/apikey) y ponla en el `.env`:
+
+  ```
+  GEMINI_API_KEY=tu_clave_aqui
+  GEMINI_MODEL=gemini-2.0-flash
+  ```
+
+  Reinicia el backend. La clave nunca se guarda en el código ni en el repositorio.
 
 ## Requisitos
 

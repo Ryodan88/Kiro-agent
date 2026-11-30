@@ -12,6 +12,7 @@ from app.core.config import settings
 from app.core.errors import register_error_handlers
 from app.routers import (
     activities,
+    ai,
     areas,
     backup,
     decisions,
@@ -54,6 +55,7 @@ def create_app() -> FastAPI:
     app.include_router(diagram.router)
     app.include_router(knowledge.router)
     app.include_router(backup.router)
+    app.include_router(ai.router)
 
     @app.get("/health", tags=["sistema"])
     def health() -> dict:

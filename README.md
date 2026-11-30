@@ -9,9 +9,19 @@ organizacionales**, orientada inicialmente al área de Recursos Humanos.
   instaladas las dependencias. No incluye inteligencia artificial en esta
   versión, pero está preparada para incorporarla después.
 
-> Estado: **versión funcional completa (Fases 1 a 6)**. Incluye procesos,
-> actividades, flujograma, análisis, base de conocimiento, indicadores con
-> reportes exportables, historial, y respaldo/restauración de la base de datos.
+> Estado: **versión funcional completa + rediseño visual + asistente de IA**.
+> Incluye procesos, actividades, decisiones, flujograma, análisis, base de
+> conocimiento, indicadores con reportes exportables, historial,
+> respaldo/restauración y un **asistente de IA opcional** (Gemini) que crea
+> procesos a partir de una descripción en lenguaje natural.
+
+### Asistente de IA (opcional)
+
+En el menú, **Asistente IA** permite describir un proceso con tus palabras y
+que la IA lo cree estructurado (en estado *pendiente de validación*, para que lo
+revises). Es opcional y requiere una clave de Google Gemini en el `.env` del
+backend (`GEMINI_API_KEY`). Sin clave, el resto de la app funciona igual. Ver
+`backend/README.md` para los detalles.
 
 ---
 

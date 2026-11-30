@@ -1,5 +1,6 @@
 // Definición de rutas de la aplicación.
 import { Shell } from "@/components/layout/Shell";
+import { AiAssistantPage } from "@/features/ai/AiAssistantPage";
 import { DashboardPage } from "@/features/dashboard/DashboardPage";
 import { IntakePage } from "@/features/intake/IntakePage";
 import { KnowledgePage } from "@/features/knowledge/KnowledgePage";
@@ -34,6 +35,7 @@ export default function App() {
     <Routes>
       <Route element={<Shell />}>
         <Route index element={<DashboardPage />} />
+        <Route path="asistente" element={<AiAssistantPage />} />
         <Route path="procesos" element={<ProcessListPage />} />
         <Route path="procesos/:id" element={<ProcessDetailPage />} />
         <Route path="levantamiento" element={<IntakePage />} />

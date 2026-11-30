@@ -9,12 +9,14 @@ import {
   LayoutDashboard,
   Lightbulb,
   Settings,
+  Sparkles,
   Workflow,
 } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
 const NAV = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard, end: true },
+  { to: "/asistente", label: "Asistente IA", icon: Sparkles },
   { to: "/procesos", label: "Procesos", icon: FileText },
   { to: "/levantamiento", label: "Levantamiento", icon: ClipboardList },
   { to: "/flujogramas", label: "Flujogramas", icon: Workflow },

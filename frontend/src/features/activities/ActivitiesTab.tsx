@@ -7,6 +7,7 @@ import {
   useActivities,
   useActivityMutations,
 } from "@/features/processes/featureHooks";
+import { DecisionsSection } from "@/features/activities/DecisionsSection";
 import type { ActivityType } from "@/types";
 import { Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
@@ -147,6 +148,8 @@ export function ActivitiesTab({ processId }: { processId: number }) {
           </ol>
         </Card>
       )}
+
+      <DecisionsSection processId={processId} />
     </div>
   );
 }
