@@ -73,3 +73,131 @@ export interface DashboardMetrics {
   }[];
   pending_review: { id: number; code: string; name: string }[];
 }
+
+export type ActivityType =
+  | "manual"
+  | "automatizada"
+  | "revision"
+  | "aprobacion"
+  | "comunicacion"
+  | "decision"
+  | "espera";
+
+export interface Activity {
+  id: number;
+  process_id: number;
+  name: string;
+  description: string | null;
+  order_index: number;
+  responsible_role: string | null;
+  area: string | null;
+  type: ActivityType;
+  required_input: string | null;
+  generated_output: string | null;
+  system_used: string | null;
+  estimated_time: string | null;
+  observations: string | null;
+  decision_id: number | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface DecisionOutcome {
+  id: number;
+  decision_id: number;
+  label: string;
+  result_description: string | null;
+  next_activity_id: number | null;
+}
+
+export interface Decision {
+  id: number;
+  process_id: number;
+  question: string;
+  description: string | null;
+  outcomes: DecisionOutcome[];
+  created_at: string;
+  updated_at: string;
+}
+
+export type ProblemCategory =
+  | "redundancia"
+  | "proceso_manual"
+  | "demora"
+  | "cuello_de_botella"
+  | "duplicidad"
+  | "falta_estandarizacion"
+  | "comunicacion"
+  | "informacion_dispersa"
+  | "falta_documentacion"
+  | "digitalizacion"
+  | "otros";
+
+export interface Problem {
+  id: number;
+  process_id: number;
+  category: ProblemCategory;
+  description: string;
+  activity_id: number | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export type ImprovementPriority = "baja" | "media" | "alta" | "critica";
+export type ImprovementStatus =
+  | "identificado"
+  | "en_evaluacion"
+  | "aprobado"
+  | "en_implementacion"
+  | "implementado"
+  | "descartado";
+
+export interface Improvement {
+  id: number;
+  process_id: number;
+  problem_statement: string;
+  description: string | null;
+  cause: string | null;
+  effect: string | null;
+  activity_id: number | null;
+  proposal: string | null;
+  expected_benefit: string | null;
+  priority: ImprovementPriority;
+  status: ImprovementStatus;
+  observations: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export type DiagramNodeType =
+  | "inicio"
+  | "fin"
+  | "actividad"
+  | "decision"
+  | "documento"
+  | "sistema_externo";
+
+export interface DiagramNode {
+  id?: number;
+  node_key: string;
+  type: DiagramNodeType;
+  label: string | null;
+  pos_x: number;
+  pos_y: number;
+  activity_id: number | null;
+  decision_id: number | null;
+}
+
+export interface DiagramEdge {
+  id?: number;
+  source_key: string;
+  target_key: string;
+  label: string | null;
+}
+
+export interface ProcessDiagram {
+  process_id: number;
+  layout_meta: string | null;
+  nodes: DiagramNode[];
+  edges: DiagramEdge[];
+}

@@ -71,33 +71,33 @@ Tareas incrementales derivadas de `requirements.md` y `design.md`. Cada tarea ci
   - _Requisitos: 8.1, 8.2, 8.3_
   - (Depende del servicio de métricas: implementar `metrics_service` básico aquí o en tarea 23.)
 
-## Fase 4 — Funcionalidades de proceso (actividades, decisiones, flujograma, análisis)
+## Fase 4 — Funcionalidades de proceso (actividades, decisiones, flujograma, análisis) ✅ COMPLETADA
 
-- [ ] 16. Actividades (backend + UI)
+- [x] 16. Actividades (backend + UI)
   - CRUD + reorden; campos completos y tipos de actividad; relación con proceso.
   - _Requisitos: 3.1, 3.2, 3.4_
 
-- [ ] 17. Decisiones y problemas (backend + UI)
+- [x] 17. Decisiones y problemas (backend + UI)
   - Decisiones con `DecisionOutcome`; problemas con categorías y actividad relacionada opcional; vínculo actividad↔decisión.
   - _Requisitos: 3.3, 4.1, 4.2, 4.3_
 
-- [ ] 18. Generación de flujograma desde actividades/decisiones
+- [x] 18. Generación de flujograma desde actividades/decisiones
   - `diagram_service.generate`: nodos inicio/fin/actividad/decision enlazados a sus registros, edges secuenciales y ramas etiquetadas; `POST /processes/{id}/diagram/generate`.
   - _Requisitos: 5.3, 5.6_
 
-- [ ] 19. Persistencia y edición del flujograma
+- [x] 19. Persistencia y edición del flujograma
   - `GET/PUT /processes/{id}/diagram` guardando nodos/edges/posiciones y relación nodo↔actividad/decisión; sincronización de etiqueta cuando cambia la actividad.
   - _Requisitos: 5.4, 5.5_
 
-- [ ] 20. Editor React Flow (UI)
+- [x] 20. Editor React Flow (UI)
   - Nodos custom por tipo, crear/editar/eliminar/mover, conectar/editar conexiones con etiquetas, zoom, guardar, botón "Generar desde actividades", exportar PNG/JSON. Swimlanes por área solo si es viable.
   - _Requisitos: 5.1, 5.2, 5.7, 5.8_
 
-- [ ] 21. Análisis y oportunidades de mejora (backend + UI)
+- [x] 21. Análisis y oportunidades de mejora (backend + UI)
   - CRUD con todos los campos, categorías, prioridad y estados; filtros por categoría/prioridad/estado; sin IA.
   - _Requisitos: 6.1, 6.2, 6.3_
 
-- [ ] 22. Pruebas de fase 4
+- [x] 22. Pruebas de fase 4
   - Relación proceso↔actividades, generación de flujograma, persistencia del diagrama, CRUD de oportunidades.
   - _Requisitos: 3.4, 5.3, 5.4, 6.1_
 
