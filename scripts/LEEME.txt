@@ -1,0 +1,40 @@
+==================================================================
+ ProcessHub - Como abrir la aplicacion (forma facil, Windows)
+==================================================================
+
+Requisitos (instalar una sola vez en tu PC):
+  - Python 3.11 o superior
+  - Node.js 20 o superior
+
+PASOS:
+
+1) Haz DOBLE CLIC en:  iniciar-backend.bat
+   - La primera vez tarda unos minutos (prepara todo solo).
+   - Deja esa ventana ABIERTA. Es el "motor" de la aplicacion.
+
+2) Haz DOBLE CLIC en:  iniciar-frontend.bat
+   - La primera vez tarda un poco (instala lo necesario).
+   - Deja esa ventana ABIERTA tambien.
+
+3) Abre tu navegador en:  http://localhost:5173
+
+   ¡Listo! Ya puedes usar ProcessHub.
+
+------------------------------------------------------------------
+ PARA CERRAR LA APLICACION
+------------------------------------------------------------------
+  - En cada ventana, presiona:  Ctrl + C
+  - Luego puedes cerrar las ventanas.
+  - Importante: apaga la version anterior ANTES de abrir otra,
+    para que no se choquen (ambas usan el mismo puerto).
+
+------------------------------------------------------------------
+ NOTAS
+------------------------------------------------------------------
+  - La primera vez se instala todo automaticamente. Las siguientes
+    veces arranca mucho mas rapido.
+  - Tus datos quedan guardados en: backend\processhub.db
+  - Si Windows muestra una advertencia de seguridad al abrir el
+    .bat, elige "Mas informacion" y "Ejecutar de todas formas"
+    (son archivos locales tuyos, no descargados de internet).
+==================================================================
