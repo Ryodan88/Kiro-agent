@@ -5,7 +5,7 @@ REM  Doble clic para arrancar la API en http://localhost:8000
 REM  Para apagarlo: presiona Ctrl + C en esta ventana.
 REM ============================================================
 
-cd /d "%~dp0\..\backend"
+cd /d "C:\Users\diego\Kiro-agent-main\Kiro-agent-main\backend"
 
 REM Si no existe el entorno virtual, lo crea e instala todo (solo la 1a vez).
 if not exist ".venv\Scripts\activate.bat" (
