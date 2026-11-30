@@ -51,6 +51,14 @@ Para generar una nueva migracion tras cambiar los modelos:
 alembic revision --autogenerate -m "descripcion del cambio"
 ```
 
+### Datos de demostracion
+
+Para cargar datos ficticios de ejemplo (areas y procesos de RR.HH.):
+
+```bash
+python -m app.seed
+```
+
 ## Ejecutar la API
 
 ```bash
