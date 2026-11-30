@@ -19,7 +19,7 @@ import {
   YAxis,
 } from "recharts";
 
-const PIE_COLORS = ["#6366f1", "#0ea5e9", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6"];
+const PIE_COLORS = ["#12b76a", "#039855", "#6ce9a6", "#0ea5e9", "#f59e0b", "#8b5cf6"];
 
 export function DashboardPage() {
   const { data, isLoading, isError } = useQuery({
@@ -74,7 +74,7 @@ export function DashboardPage() {
                 <XAxis dataKey="name" hide />
                 <YAxis allowDecimals={false} />
                 <Tooltip />
-                <Bar dataKey="value" fill="#6366f1" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="value" fill="#12b76a" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           )}

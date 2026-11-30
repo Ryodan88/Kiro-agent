@@ -216,8 +216,8 @@ function KnowledgeEditor({ entry, onClose }: { entry: KnowledgeEntry | null; onC
   }
 
   return (
-    <div className="fixed inset-0 z-40 flex items-start justify-center overflow-y-auto bg-slate-900/40 p-4">
-      <div className="mt-10 w-full max-w-2xl rounded-xl bg-white p-6 shadow-xl">
+    <div className="fixed inset-0 z-40 flex items-start justify-center overflow-y-auto bg-slate-900/30 p-4 backdrop-blur-sm">
+      <div className="mt-10 w-full max-w-2xl rounded-2xl border border-white/70 bg-white/95 p-6 shadow-glass-lg">
         <h2 className="mb-4 text-lg font-semibold">
           {entry ? "Editar contenido" : "Nuevo contenido"}
         </h2>

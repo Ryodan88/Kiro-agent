@@ -2,11 +2,21 @@
 
 Interfaz de ProcessHub (React + TypeScript + Vite + Tailwind + React Router).
 
-> Estado: **Fase 5 — conocimiento, indicadores e historial**. Se suman la
-> **Base de conocimiento** (crear/editar, publicar y exportar en JSON/CSV/Excel/
-> Markdown), los **Indicadores** (reporte con filtros y exportación a Excel/PDF)
-> y la pestaña de **Historial** de versiones de cada proceso. Previamente ya
-> estaban la interfaz principal, actividades, flujograma y análisis.
+> Estado: **versión funcional completa con rediseño visual**. Interfaz estilo
+> SaaS con fondo de paisaje, tarjetas de vidrio esmerilado (glassmorphism)
+> sutil, acentos verdes, tipografía estilo Mac y logo de neurona. El fondo de
+> pantalla se puede personalizar desde **Configuración → Apariencia** (la imagen
+> se guarda en el navegador). Módulos: dashboard, procesos, actividades,
+> flujograma, análisis, base de conocimiento, indicadores, historial y
+> configuración (respaldo/restauración).
+
+## Apariencia
+
+- Fondo por defecto: `public/background-default.jpg`. Para cambiarlo de forma
+  permanente, reemplaza ese archivo.
+- Para cambiarlo desde la app: **Configuración → Apariencia → Subir fondo**.
+- El lienzo del editor de flujogramas se mantiene sólido (fondo blanco) para
+  máxima legibilidad del diagrama.
 
 ## Requisitos
 

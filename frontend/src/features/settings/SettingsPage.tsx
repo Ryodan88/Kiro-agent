@@ -2,10 +2,17 @@
 import { useToast } from "@/components/common/Toast";
 import { Button, Card, EmptyState, Spinner } from "@/components/common/ui";
 import { PageHeader } from "@/components/layout/Shell";
+import {
+  hasCustomBackground,
+  readImageAsDataUrl,
+  resetBackground,
+  setCustomBackground,
+} from "@/lib/background";
 import { api, errorMessage } from "@/lib/api";
 import { formatDate } from "@/lib/labels";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { DatabaseBackup, RotateCcw } from "lucide-react";
+import { DatabaseBackup, ImageIcon, RotateCcw } from "lucide-react";
+import { useRef, useState } from "react";
 
 interface Backup {
   filename: string;
@@ -60,6 +67,8 @@ export function SettingsPage() {
         }
       />
 
+      <AppearanceCard />
+
       <Card>
         <h2 className="mb-3 font-medium text-slate-800">Respaldos disponibles</h2>
         {isLoading ? (
@@ -94,5 +103,69 @@ export function SettingsPage() {
         los datos actuales por si necesitas revertir.
       </p>
     </div>
+  );
+}
+
+
+/** Tarjeta para personalizar el fondo de pantalla de la aplicación. */
+function AppearanceCard() {
+  const { notify } = useToast();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [custom, setCustom] = useState(hasCustomBackground());
+
+  async function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      notify("error", "Selecciona un archivo de imagen.");
+      return;
+    }
+    // Límite prudente para no saturar el almacenamiento del navegador.
+    if (file.size > 4 * 1024 * 1024) {
+      notify("error", "La imagen supera los 4 MB. Usa una más liviana.");
+      return;
+    }
+    try {
+      const dataUrl = await readImageAsDataUrl(file);
+      setCustomBackground(dataUrl);
+      setCustom(true);
+      notify("success", "Fondo actualizado.");
+    } catch (err) {
+      notify("error", err instanceof Error ? err.message : "No se pudo cargar la imagen.");
+    } finally {
+      if (inputRef.current) inputRef.current.value = "";
+    }
+  }
+
+  function handleReset() {
+    resetBackground();
+    setCustom(false);
+    notify("success", "Se restauró el fondo por defecto.");
+  }
+
+  return (
+    <Card className="mb-4">
+      <h2 className="mb-1 font-medium text-slate-800">Apariencia</h2>
+      <p className="mb-3 text-sm text-slate-500">
+        Personaliza el fondo de pantalla de la aplicación. La imagen se guarda en este equipo.
+      </p>
+      <div className="flex flex-wrap items-center gap-2">
+        <input
+          ref={inputRef}
+          type="file"
+          accept="image/*"
+          onChange={handleFile}
+          className="hidden"
+        />
+        <Button onClick={() => inputRef.current?.click()}>
+          <ImageIcon className="h-4 w-4" /> Subir fondo
+        </Button>
+        {custom && (
+          <Button variant="secondary" onClick={handleReset}>
+            <RotateCcw className="h-4 w-4" /> Volver al fondo por defecto
+          </Button>
+        )}
+      </div>
+    </Card>
   );
 }

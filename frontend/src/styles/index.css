@@ -4,10 +4,80 @@
 
 :root {
   color-scheme: light;
+  /* Fondo de pantalla por defecto; puede sobrescribirse al subir uno propio. */
+  --app-background: url("/background-default.jpg");
+}
+
+html,
+body,
+#root {
+  height: 100%;
 }
 
 body {
-  @apply bg-slate-50 text-slate-900 antialiased;
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
-    sans-serif;
+  @apply text-slate-900 antialiased;
+  font-family: theme("fontFamily.sans");
+  margin: 0;
+}
+
+/* Capa de fondo fija: la imagen de paisaje con un velo claro para legibilidad. */
+.app-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--app-background);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Velo suave sobre el fondo para que el contenido se lea bien (estilo sutil). */
+.app-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(248, 250, 252, 0.72) 0%,
+    rgba(248, 250, 252, 0.82) 100%
+  );
+}
+
+@layer components {
+  /* Tarjeta de vidrio esmerilado (glassmorphism) sutil. */
+  .glass {
+    @apply rounded-2xl border border-white/60 bg-white/70 shadow-glass;
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+  }
+
+  /* Variante mas opaca para paneles densos (tablas, formularios largos). */
+  .glass-solid {
+    @apply rounded-2xl border border-white/70 bg-white/85 shadow-glass;
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+  }
+
+  /* Barra lateral de vidrio. */
+  .glass-sidebar {
+    @apply border-r border-white/50 bg-white/65;
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+  }
+}
+
+/* Barra de scroll discreta, estilo Mac. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+  background-clip: content-box;
 }

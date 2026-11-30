@@ -62,15 +62,15 @@ export function ProcessDetailPage() {
         <StatusChanger process={process} />
       </div>
 
-      <div className="mb-5 flex flex-wrap gap-1 border-b border-slate-200">
+      <div className="glass mb-5 flex flex-wrap gap-1 px-2 py-1">
         {TABS.map((t) => (
           <button
             key={t}
             onClick={() => setTab(t)}
-            className={`-mb-px border-b-2 px-3 py-2 text-sm font-medium transition ${
+            className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition ${
               tab === t
-                ? "border-brand-600 text-brand-700"
-                : "border-transparent text-slate-500 hover:text-slate-800"
+                ? "bg-brand-500/15 text-brand-700"
+                : "text-slate-500 hover:bg-white/60 hover:text-slate-800"
             }`}
           >
             {t}
