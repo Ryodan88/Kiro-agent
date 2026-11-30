@@ -48,25 +48,25 @@ Tareas incrementales derivadas de `requirements.md` y `design.md`. Cada tarea ci
   - Código único, guardar borrador con campos vacíos, bloqueo de transición si faltan mínimos, duplicado correcto, filtros del listado.
   - _Requisitos: 1.1, 1.2, 1.5, 2.5_
 
-## Fase 3 — Interfaz principal (frontend base)
+## Fase 3 — Interfaz principal (frontend base) ✅ COMPLETADA
 
-- [ ] 11. Inicializar frontend
+- [x] 11. Inicializar frontend
   - `frontend/` con Vite + React + TS, Tailwind, shadcn/ui, React Router, Axios, TanStack Query; `.env.example` con URL de API; cliente API y layout Shell (Sidebar con las 9 secciones + Topbar con búsqueda global) responsive.
   - _Requisitos: 12.1, 12.4, 14.1_
 
-- [ ] 12. Listado de procesos
+- [x] 12. Listado de procesos
   - `DataTable` con columnas nombre/área/responsable/estado/fecha/acciones, búsqueda y filtros, StatusBadge, acciones crear/editar/eliminar/duplicar con confirmación y toasts.
   - _Requisitos: 12.2, 12.4, 11.4_
 
-- [ ] 13. Página de detalle con pestañas
+- [x] 13. Página de detalle con pestañas (Resumen y Levantamiento activas; resto en fases siguientes)
   - Ruta `/processes/:id` con pestañas: Resumen, Levantamiento, Actividades, Flujograma, Análisis, Documentación, Conocimiento, Historial (estructura y navegación).
   - _Requisitos: 12.3_
 
-- [ ] 14. Formulario de levantamiento (intake)
+- [x] 14. Formulario de levantamiento (intake)
   - react-hook-form + zod, secciones Identificación y Contexto; guardar como borrador sin exigir todos los campos; feedback de validación al elevar estado.
   - _Requisitos: 2.1, 2.2, 2.3, 2.4, 2.5_
 
-- [ ] 15. Dashboard
+- [x] 15. Dashboard (indicadores, gráficos por estado/área, actividad reciente, pendientes)
   - `GET /metrics/dashboard`; StatCards de los indicadores, gráficos por estado y por área (Recharts), actividad reciente y pendientes de revisión.
   - _Requisitos: 8.1, 8.2, 8.3_
   - (Depende del servicio de métricas: implementar `metrics_service` básico aquí o en tarea 23.)
