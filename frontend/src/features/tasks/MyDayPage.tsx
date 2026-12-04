@@ -6,10 +6,12 @@ import { PageHeader } from "@/components/layout/Shell";
 import { errorMessage } from "@/lib/api";
 import { formatDate } from "@/lib/labels";
 import { useProcesses } from "@/features/processes/hooks";
+import { MiniCalendar } from "@/features/tasks/MiniCalendar";
+import { PriorityChart } from "@/features/tasks/PriorityChart";
 import { useNoteMutations, useNotes, useTaskMutations, useTasks } from "@/features/tasks/hooks";
 import type { Note, Task, TaskPriority } from "@/types";
 import { Check, Plus, StickyNote, Trash2 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 const PRIORITY_LABELS: Record<TaskPriority, string> = {
@@ -25,14 +27,29 @@ const PRIORITY_CLASSES: Record<TaskPriority, string> = {
 };
 
 export function MyDayPage() {
+  const { data: tasks } = useTasks();
+  const taskList = tasks ?? [];
+
+  // Fecha elegida en el calendario, compartida con el formulario de tareas.
+  const [dueDate, setDueDate] = useState("");
+  const formRef = useRef<HTMLDivElement>(null);
+
+  function pickDay(dateKey: string) {
+    setDueDate(dateKey);
+    // Lleva la vista al formulario para que el usuario complete lo demás.
+    formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   return (
     <div>
       <PageHeader title="Mi día" description="Tus tareas pendientes y notas de hoy." />
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
-        <div className="lg:col-span-3">
-          <TasksSection />
+        <div className="flex flex-col gap-4 lg:col-span-3">
+          <TasksSection dueDate={dueDate} setDueDate={setDueDate} formRef={formRef} />
         </div>
-        <div className="lg:col-span-2">
+        <div className="flex flex-col gap-4 lg:col-span-2">
+          <PriorityChart tasks={taskList} />
+          <MiniCalendar tasks={taskList} selectedDate={dueDate} onPickDay={pickDay} />
           <NotesSection />
         </div>
       </div>
@@ -42,7 +59,15 @@ export function MyDayPage() {
 
 // ---------------------------------------------------------------- Tareas
 
-function TasksSection() {
+function TasksSection({
+  dueDate,
+  setDueDate,
+  formRef,
+}: {
+  dueDate: string;
+  setDueDate: (v: string) => void;
+  formRef: React.RefObject<HTMLDivElement>;
+}) {
   const { notify } = useToast();
   const { data: tasks, isLoading } = useTasks();
   const { data: processList } = useProcesses({});
@@ -51,8 +76,15 @@ function TasksSection() {
 
   const [title, setTitle] = useState("");
   const [priority, setPriority] = useState<TaskPriority>("media");
-  const [dueDate, setDueDate] = useState("");
   const [processId, setProcessId] = useState("");
+  // Resalta el formulario un instante cuando llega una fecha del calendario.
+  const [justPicked, setJustPicked] = useState(false);
+  useEffect(() => {
+    if (!dueDate) return;
+    setJustPicked(true);
+    const t = setTimeout(() => setJustPicked(false), 1500);
+    return () => clearTimeout(t);
+  }, [dueDate]);
 
   const pending = tasks?.filter((t) => t.status !== "completada") ?? [];
   const done = tasks?.filter((t) => t.status === "completada") ?? [];
@@ -76,7 +108,7 @@ function TasksSection() {
       setPriority("media");
       setDueDate("");
       setProcessId("");
-      notify("success", "Tarea agregada.");
+      notify("success", dueDate ? "Recordatorio agregado para esa fecha." : "Tarea agregada.");
     } catch (err) {
       notify("error", errorMessage(err));
     }
@@ -111,34 +143,36 @@ function TasksSection() {
 
   return (
     <div className="flex flex-col gap-4">
-      <Card>
-        <form onSubmit={handleAdd} className="flex flex-col gap-3">
-          <Input
-            placeholder="¿Qué tienes que hacer?"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-          />
-          <div className="flex flex-wrap items-end gap-3">
-            <Select value={priority} onChange={(e) => setPriority(e.target.value as TaskPriority)}>
-              <option value="baja">Prioridad baja</option>
-              <option value="media">Prioridad media</option>
-              <option value="alta">Prioridad alta</option>
-            </Select>
-            <Input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
-            <Select value={processId} onChange={(e) => setProcessId(e.target.value)}>
-              <option value="">Sin proceso</option>
-              {processes.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name}
-                </option>
-              ))}
-            </Select>
-            <Button type="submit" disabled={create.isPending}>
-              <Plus className="h-4 w-4" /> Agregar
-            </Button>
-          </div>
-        </form>
-      </Card>
+      <div ref={formRef}>
+        <Card className={justPicked ? "ring-2 ring-brand-400 transition" : "transition"}>
+          <form onSubmit={handleAdd} className="flex flex-col gap-3">
+            <Input
+              placeholder="¿Qué tienes que hacer?"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+            />
+            <div className="flex flex-wrap items-end gap-3">
+              <Select value={priority} onChange={(e) => setPriority(e.target.value as TaskPriority)}>
+                <option value="baja">Prioridad baja</option>
+                <option value="media">Prioridad media</option>
+                <option value="alta">Prioridad alta</option>
+              </Select>
+              <Input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
+              <Select value={processId} onChange={(e) => setProcessId(e.target.value)}>
+                <option value="">Sin proceso</option>
+                {processes.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name}
+                  </option>
+                ))}
+              </Select>
+              <Button type="submit" disabled={create.isPending}>
+                <Plus className="h-4 w-4" /> Agregar
+              </Button>
+            </div>
+          </form>
+        </Card>
+      </div>
 
       {isLoading ? (
         <Spinner />

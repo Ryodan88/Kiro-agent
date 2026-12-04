@@ -1,7 +1,6 @@
 // Estructura general: fondo de pantalla + barra lateral + área de contenido.
 import { Sidebar } from "@/components/layout/Sidebar";
 import { applySavedBackground } from "@/lib/background";
-import { Bell, Search } from "lucide-react";
 import { useEffect } from "react";
 import { Outlet } from "react-router-dom";
 
@@ -29,27 +28,13 @@ export function Shell() {
   );
 }
 
-/** Barra superior de vidrio con búsqueda global (decorativa por ahora). */
+/** Barra superior de vidrio con el nombre de la aplicación. */
 function Topbar() {
   return (
-    <header className="glass mb-3 flex items-center justify-between gap-4 px-4 py-2.5">
-      <div className="flex items-center gap-2 text-sm text-slate-500">
-        <span className="font-medium text-slate-700">ProcessHub</span>
-        <span className="text-slate-300">·</span>
-        <span>Gestión de procesos</span>
-      </div>
-      <div className="flex items-center gap-2">
-        <div className="hidden items-center gap-2 rounded-full border border-slate-200/70 bg-white/70 px-3 py-1.5 text-sm text-slate-400 md:flex">
-          <Search className="h-4 w-4" />
-          <span>Buscar…</span>
-        </div>
-        <button
-          className="rounded-full border border-slate-200/70 bg-white/70 p-2 text-slate-500 hover:bg-white/90"
-          title="Notificaciones"
-        >
-          <Bell className="h-4 w-4" />
-        </button>
-      </div>
+    <header className="glass mb-3 flex items-center gap-2 px-4 py-2.5 text-sm text-slate-500">
+      <span className="font-medium text-slate-700">ProcessHub</span>
+      <span className="text-slate-300">·</span>
+      <span>Gestión de procesos</span>
     </header>
   );
 }
