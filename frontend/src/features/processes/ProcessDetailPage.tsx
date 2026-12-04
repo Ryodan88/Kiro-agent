@@ -51,9 +51,14 @@ export function ProcessDetailPage() {
         title={process.name}
         description={`${process.code} · versión ${process.current_version}`}
         actions={
-          <Button variant="secondary" onClick={() => navigate("/procesos")}>
-            Volver al listado
-          </Button>
+          <>
+            <Button variant="secondary" onClick={() => navigate("/procesos")}>
+              Volver al listado
+            </Button>
+            <Button onClick={() => navigate(`/procesos/${process.id}/editar`)}>
+              Editar proceso
+            </Button>
+          </>
         }
       />
 

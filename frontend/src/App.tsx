@@ -6,6 +6,7 @@ import { IntakePage } from "@/features/intake/IntakePage";
 import { KnowledgePage } from "@/features/knowledge/KnowledgePage";
 import { MetricsPage } from "@/features/metrics/MetricsPage";
 import { SettingsPage } from "@/features/settings/SettingsPage";
+import { EditProcessPage } from "@/features/processes/EditProcessPage";
 import { ProcessDetailPage } from "@/features/processes/ProcessDetailPage";
 import { ProcessListPage } from "@/features/processes/ProcessListPage";
 import { EmptyState } from "@/components/common/ui";
@@ -38,6 +39,7 @@ export default function App() {
         <Route path="asistente" element={<AiAssistantPage />} />
         <Route path="procesos" element={<ProcessListPage />} />
         <Route path="procesos/:id" element={<ProcessDetailPage />} />
+        <Route path="procesos/:id/editar" element={<EditProcessPage />} />
         <Route path="levantamiento" element={<IntakePage />} />
         <Route path="flujogramas" element={<FeatureHint title="Flujogramas" feature="el flujograma" />} />
         <Route path="analisis" element={<FeatureHint title="Análisis y mejoras" feature="el análisis" />} />
