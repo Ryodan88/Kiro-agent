@@ -5,6 +5,7 @@ import { DashboardPage } from "@/features/dashboard/DashboardPage";
 import { IntakePage } from "@/features/intake/IntakePage";
 import { KnowledgePage } from "@/features/knowledge/KnowledgePage";
 import { MetricsPage } from "@/features/metrics/MetricsPage";
+import { MyDayPage } from "@/features/tasks/MyDayPage";
 import { SettingsPage } from "@/features/settings/SettingsPage";
 import { EditProcessPage } from "@/features/processes/EditProcessPage";
 import { ProcessDetailPage } from "@/features/processes/ProcessDetailPage";
@@ -36,6 +37,7 @@ export default function App() {
     <Routes>
       <Route element={<Shell />}>
         <Route index element={<DashboardPage />} />
+        <Route path="mi-dia" element={<MyDayPage />} />
         <Route path="asistente" element={<AiAssistantPage />} />
         <Route path="procesos" element={<ProcessListPage />} />
         <Route path="procesos/:id" element={<ProcessDetailPage />} />

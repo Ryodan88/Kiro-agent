@@ -243,3 +243,28 @@ export interface ReportMetrics {
   pct_knowledge_validated: number;
   pending_info: number;
 }
+
+export type TaskPriority = "baja" | "media" | "alta";
+export type TaskStatus = "pendiente" | "en_progreso" | "completada";
+
+export interface Task {
+  id: number;
+  title: string;
+  notes: string | null;
+  due_date: string | null;
+  priority: TaskPriority;
+  status: TaskStatus;
+  completed_at: string | null;
+  process_id: number | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Note {
+  id: number;
+  title: string | null;
+  content: string;
+  process_id: number | null;
+  created_at: string;
+  updated_at: string;
+}

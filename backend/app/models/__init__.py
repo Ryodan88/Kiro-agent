@@ -12,10 +12,12 @@ from app.models.diagram import DiagramEdge, DiagramNode, ProcessDiagram
 from app.models.document import Document
 from app.models.improvement import ImprovementOpportunity
 from app.models.knowledge import KnowledgeEntry, KnowledgeStep
+from app.models.note import Note
 from app.models.problem import Problem
 from app.models.process import Process
 from app.models.process_io import ProcessInput, ProcessOutput
 from app.models.process_participant import ProcessParticipant
+from app.models.task import Task
 from app.models.validation import Validation
 from app.models.version import ProcessVersion
 
@@ -31,6 +33,7 @@ __all__ = [
     "ImprovementOpportunity",
     "KnowledgeEntry",
     "KnowledgeStep",
+    "Note",
     "Problem",
     "Process",
     "ProcessDiagram",
@@ -38,5 +41,6 @@ __all__ = [
     "ProcessOutput",
     "ProcessParticipant",
     "ProcessVersion",
+    "Task",
     "Validation",
 ]

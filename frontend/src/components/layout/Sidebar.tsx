@@ -3,6 +3,7 @@ import { Logo } from "@/components/common/Logo";
 import {
   BarChart3,
   BookOpen,
+  CheckSquare,
   ClipboardList,
   FileText,
   History,
@@ -16,6 +17,7 @@ import { NavLink } from "react-router-dom";
 
 const NAV = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard, end: true },
+  { to: "/mi-dia", label: "Mi día", icon: CheckSquare },
   { to: "/asistente", label: "Asistente IA", icon: Sparkles },
   { to: "/procesos", label: "Procesos", icon: FileText },
   { to: "/levantamiento", label: "Levantamiento", icon: ClipboardList },

@@ -101,3 +101,19 @@ class AuditAction(BaseStrEnum):
     UPDATE = "update"
     DELETE = "delete"
     STATUS_CHANGE = "status_change"
+
+
+class TaskPriority(BaseStrEnum):
+    """Prioridad de una tarea del panel diario."""
+
+    BAJA = "baja"
+    MEDIA = "media"
+    ALTA = "alta"
+
+
+class TaskStatus(BaseStrEnum):
+    """Estado de una tarea del panel diario."""
+
+    PENDIENTE = "pendiente"
+    EN_PROGRESO = "en_progreso"
+    COMPLETADA = "completada"
